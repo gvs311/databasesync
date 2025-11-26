@@ -268,8 +268,8 @@ def main():
     backup = DatabaseBackup()
     
     # Target backup time: 21:00 (9 PM)
-    target_hour = 15
-    target_minute = 3
+    target_hour = 21
+    target_minute = 00
     
     while True:
         now = datetime.now()
