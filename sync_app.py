@@ -24,7 +24,6 @@ logger = logging.getLogger(__name__)
 
 
 class DatabaseSync:
-    """Handles database synchronization from AWS to Azure."""
     
     def __init__(self):
         """Initialize database connections."""
