@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  db-sync:
+    build: .
+    container_name: database-sync
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+    environment:
+      # AWS Database Configuration
+      - AWS_DB_HOST=${AWS_DB_HOST}
+      - AWS_DB_PORT=${AWS_DB_PORT:-5432}
+      - AWS_DB_NAME=${AWS_DB_NAME}
+      - AWS_DB_USER=${AWS_DB_USER}
+      - AWS_DB_PASSWORD=${AWS_DB_PASSWORD}
+      - AWS_DB_SSLMODE=${AWS_DB_SSLMODE:-require}
+      
+      # Azure Database Configuration
+      - AZURE_DB_HOST=${AZURE_DB_HOST}
+      - AZURE_DB_PORT=${AZURE_DB_PORT:-5432}
+      - AZURE_DB_NAME=${AZURE_DB_NAME}
+      - AZURE_DB_USER=${AZURE_DB_USER}
+      - AZURE_DB_PASSWORD=${AZURE_DB_PASSWORD}
+      - AZURE_DB_SSLMODE=${AZURE_DB_SSLMODE:-require}
+      
+      # Sync Configuration
+      - TABLE_NAME=${TABLE_NAME}
+      - PRIMARY_KEY=${PRIMARY_KEY:-id}
+      - BATCH_SIZE=${BATCH_SIZE:-100}
+      - SYNC_INTERVAL=${SYNC_INTERVAL:-300}
+      - RUN_ONCE=${RUN_ONCE:-false}
+    networks:
+      - sync-network
+
+networks:
+  sync-network:
+    driver: bridge
